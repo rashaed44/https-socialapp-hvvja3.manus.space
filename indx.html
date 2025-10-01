@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الدردشة عبر الإنترنت</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- شاشة تسجيل الدخول -->
+        <div class="login-screen" id="loginScreen">
+            <div class="login-form">
+                <h2>تسجيل الدخول للدردشة</h2>
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" placeholder="أدخل اسم المستخدم">
+                </div>
+                <div class="form-group">
+                    <label for="avatar">اختر صورة رمزية</label>
+                    <input type="text" id="avatar" placeholder="اختر حرف لرمزك (مثال: أ)" maxlength="1">
+                </div>
+                <button class="btn btn-primary" id="loginBtn">دخول للدردشة</button>
+            </div>
+        </div>
+
+        <!-- شاشة الدردشة -->
+        <div class="chat-container" id="chatContainer" style="display: none;">
+            <!-- الشريط الجانبي -->
+            <div class="sidebar">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">أ</div>
+                    <div class="user-details">
+                        <h3 id="userName">المستخدم</h3>
+                        <p id="connectionStatus">جاري الاتصال...</p>
+                    </div>
+                </div>
+                
+                <div class="online-users">
+                    <h4>المستخدمون المتصلون (<span id="usersCount">0</span>)</h4>
+                    <div class="users-list" id="usersList">
+                        <!-- سيتم ملء المستخدمين المتصلين هنا -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- منطقة الدردشة -->
+            <div class="chat-area">
+                <div class="chat-header">
+                    <div class="chat-header-info">
+                        <h3>الدردشة العامة</h3>
+                        <div class="typing-indicator" id="typingIndicator"></div>
+                    </div>
+                    <div class="chat-actions">
+                        <div class="chat-action-btn" id="menuBtn">
+                            <i class="fas fa-bars"></i>
+                        </div>
+                        <div class="chat-action-btn" id="refreshBtn">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="messages-container" id="messagesContainer">
+                    <!-- الرسائل ستضاف هنا ديناميكياً -->
+                </div>
+                
+                <div class="message-input-container">
+                    <div class="media-buttons">
+                        <div class="media-btn" id="mediaBtn">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </div>
+                    
+                    <input type="text" class="message-input" id="messageInput" placeholder="اكتب رسالتك هنا...">
+                    
+                    <div class="send-btn" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الوسائط -->
+    <div class="media-modal" id="mediaModal">
+        <div class="media-content">
+            <div class="media-header">
+                <h3>إرسال وسائط</h3>
+                <button class="close-btn" id="closeMediaModal">&times;</button>
+            </div>
+            <div class="media-options">
+                <div class="media-option" id="imageOption">
+                    <div class="media-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="media-text">
+                        <h4>صورة</h4>
+                        <p>إرسال صورة من جهازك</p>
+                    </div>
+                </div>
+                
+                <div class="media-option" id="audioOption">
+                    <div class="media-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <div class="media-text">
+                        <h4>تسجيل صوت</h4>
+                        <p>تسجيل وإرسال رسالة صوتية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- عناصر إدخال الملفات المخفية -->
+    <input type="file" id="imageInput" class="file-input" accept="image/*">
+
+    <!-- مكتبة Socket.io للعميل -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
